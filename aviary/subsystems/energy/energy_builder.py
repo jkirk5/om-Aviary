@@ -15,12 +15,12 @@ import openmdao.api as om
 from openmdao.core.system import System
 
 from aviary.mission.utils import separate_reserve_phases
+from aviary.subsystems.energy.fuel_premission import FuelPreMission
 from aviary.subsystems.energy.fuel_summation import FuelSummationGroup
 from aviary.subsystems.energy.fuel_tank_model import FuelTankModel
 from aviary.subsystems.subsystem_builder import SubsystemBuilder
 from aviary.utils.aviary_values import AviaryValues
 from aviary.utils.utils import wrapped_convert_units
-from aviary.variable_info.enums import LegacyCode
 from aviary.variable_info.variables import Aircraft, Dynamic
 
 
@@ -76,20 +76,10 @@ class CoreEnergyBuilder(EnergyBuilder):
     def build_pre_mission(
         self, aviary_inputs: AviaryValues | None = None, subsystem_options: dict | None = None
     ) -> None | System:
-        if len(self.fuel_tank_models) == 1:
-            return self.fuel_tank_models[0].build_pre_mission(
-                aviary_inputs=aviary_inputs, subsystem_options=subsystem_options
-            )
-        else:
-            group = om.Group()
-            for fuel_tank in self.fuel_tank_models:
-                group.add_subsystem(
-                    fuel_tank.name,
-                    fuel_tank.build_pre_mission(
-                        aviary_inputs=aviary_inputs, subsystem_options=subsystem_options
-                    ),
-                )
-            return group
+        return FuelPreMission(
+            aviary_options=aviary_inputs,
+            engine_models=self.fuel_tank_models,
+        )
 
     def build_mission(
         self, num_nodes, aviary_inputs=None, user_options=None, subsystem_options=None

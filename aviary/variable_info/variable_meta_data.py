@@ -3182,6 +3182,18 @@ add_meta_data(
 )
 
 add_meta_data(
+    Aircraft.Fuel.MAX_CAPACITY_MASS_TOTAL,
+    meta_data=_MetaData,
+    historical_name={
+        'GASP': None,
+        'FLOPS': None,
+    },
+    units='lbm',
+    desc='The sum of maximum fuel mass capacity for all fuel types on the aircraft',
+    default_value=0.0,
+)
+
+add_meta_data(
     Aircraft.Fuel.MAX_CAPACITY_VOLUME,
     meta_data=_MetaData,
     historical_name={

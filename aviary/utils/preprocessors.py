@@ -1556,6 +1556,8 @@ def preprocess_fuel(
         # NOTE enumerating fuel_tank_models relies on "one fuel tank per fuel type" assumption
         for i, tank in enumerate(fuel_tank_models):
             fuel_type = tank.fuel_type
+            if var == Aircraft.Fuel.TYPE:
+                default_value = tank.fuel_type
             if var == Aircraft.Fuel.DENSITY:
                 default_value = FUEL_DENSITIES[fuel_type][0]
                 units = FUEL_DENSITIES[fuel_type][1]

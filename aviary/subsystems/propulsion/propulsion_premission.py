@@ -105,9 +105,6 @@ class PropulsionPreMission(om.Group):
 
         for idx, engine_model in enumerate(engine_models):
             engine = self._get_subsystem(engine_model.name)
-            # Patterns to identify which inputs/outputs are vectorized and need to be
-            # split then re-muxed
-            pattern = ['engine:', 'nacelle:']
 
             # pull out all inputs (in dict format) in component
             eng_inputs = engine.list_inputs(

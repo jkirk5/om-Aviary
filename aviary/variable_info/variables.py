@@ -276,6 +276,7 @@ class Aircraft:
         FUSELAGE_FUEL_MASS_CAPACITY = 'aircraft:fuel:fuselage_fuel_mass_capacity'
         IGNORE_FUEL_CAPACITY_CONSTRAINT = 'aircraft:fuel:ignore_fuel_capacity_constraint'
         MAX_CAPACITY_MASS = 'aircraft:fuel:max_capacity_mass'
+        MAX_CAPACITY_MASS_TOTAL = 'aircraft:fuel:max_capacity_mass_total'
         MAX_CAPACITY_VOLUME = 'aircraft:fuel:max_capacity_volume'
         NUM_TANKS = 'aircraft:fuel:num_tanks'
         TYPE = 'aircraft:fuel:type'
